@@ -1,0 +1,3 @@
+experiment:
+  load-balancer:
+    strategy: random

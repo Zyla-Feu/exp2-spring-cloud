@@ -1,0 +1,24 @@
+server:
+  port: 14400
+
+spring:
+  application:
+    name: cart-service
+
+eureka:
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:18000/eureka/
+
+experiment:
+  load-balancer:
+    strategy: round-robin
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
